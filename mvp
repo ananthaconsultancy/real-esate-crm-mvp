@@ -1,0 +1,417 @@
+# Project: sweet-surf-react-vite
+
+A Vite + React + TypeScript single-file project scaffold (Tailwind CSS) that reproduces a simple RealEstate Property Management dashboard. Use this as the GitHub repo contents.
+
+---
+
+# File tree
+
+```
+sweet-surf-react-vite/
+├─ index.html
+├─ package.json
+├─ vite.config.ts
+├─ tsconfig.json
+├─ postcss.config.cjs
+├─ tailwind.config.cjs
+├─ src/
+│  ├─ main.tsx
+│  ├─ index.css
+│  ├─ App.tsx
+│  ├─ components/
+│  │  ├─ Header.tsx
+│  │  ├─ Sidebar.tsx
+│  │  ├─ DashboardCards.tsx
+│  │  ├─ PropertyList.tsx
+│  │  ├─ ContactForm.tsx
+│  │  └─ ListingForm.tsx
+│  └─ types.d.ts
+└─ README.md
+```
+
+---
+
+## index.html
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet Surf — RealEstate Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+---
+
+## package.json
+
+```json
+{
+  "name": "sweet-surf-react-vite",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .ts,.tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.2.21",
+    "@types/react-dom": "18.2.7",
+    "autoprefixer": "10.4.14",
+    "postcss": "8.4.24",
+    "tailwindcss": "3.4.7",
+    "typescript": "5.4.2",
+    "vite": "5.1.2"
+  }
+}
+```
+
+---
+
+## vite.config.ts
+
+```ts
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: { port: 5173 }
+})
+```
+
+---
+
+## tsconfig.json
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "lib": ["DOM", "ESNext"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
+```
+
+---
+
+## postcss.config.cjs
+
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {}
+  }
+}
+```
+
+---
+
+## tailwind.config.cjs
+
+```js
+module.exports = {
+  content: ['./index.html', './src/**/*.{ts,tsx,js,jsx}'],
+  theme: {
+    extend: {}
+  },
+  plugins: []
+}
+```
+
+---
+
+## src/main.tsx
+
+```tsx
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+```
+
+---
+
+## src/index.css
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-gray-800;
+}
+```
+
+---
+
+## src/types.d.ts
+
+```ts
+export type Property = {
+  id: string
+  title: string
+  location: string
+  price: number
+  status: 'selling' | 'sold' | 'rented'
+}
+```
+
+---
+
+## src/components/Header.tsx
+
+```tsx
+import React from 'react'
+
+export default function Header() {
+  return (
+    <header className="flex items-center justify-between p-4 bg-white shadow-sm">
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 bg-blue-600 text-white rounded flex items-center justify-center font-bold">SS</div>
+        <h1 className="text-lg font-semibold">Sweet Surf — Property Management</h1>
+      </div>
+      <div className="flex items-center gap-4">
+        <input className="border rounded px-3 py-1" placeholder="Search properties..." />
+        <button className="px-3 py-1 rounded bg-blue-600 text-white">New Listing</button>
+      </div>
+    </header>
+  )
+}
+```
+
+---
+
+## src/components/Sidebar.tsx
+
+```tsx
+import React from 'react'
+
+export default function Sidebar() {
+  return (
+    <aside className="w-64 bg-white border-r p-4">
+      <nav className="flex flex-col gap-2">
+        <a className="py-2 px-3 rounded hover:bg-gray-100">Dashboard</a>
+        <a className="py-2 px-3 rounded hover:bg-gray-100">Properties</a>
+        <a className="py-2 px-3 rounded hover:bg-gray-100">Leads</a>
+        <a className="py-2 px-3 rounded hover:bg-gray-100">Buyers</a>
+        <a className="py-2 px-3 rounded hover:bg-gray-100">Public Listings</a>
+      </nav>
+    </aside>
+  )
+}
+```
+
+---
+
+## src/components/DashboardCards.tsx
+
+```tsx
+import React from 'react'
+
+export default function DashboardCards() {
+  const cards = [
+    { title: 'Properties', value: 12 },
+    { title: 'Leads', value: 8 },
+    { title: 'Shared Leads', value: 3 },
+    { title: 'Network', value: 5 }
+  ]
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {cards.map((c) => (
+        <div key={c.title} className="p-4 bg-white rounded shadow-sm">
+          <div className="text-sm text-gray-500">{c.title}</div>
+          <div className="text-2xl font-bold">{c.value}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
+
+---
+
+## src/components/PropertyList.tsx
+
+```tsx
+import React from 'react'
+import type { Property } from '../types'
+
+const sample: Property[] = [
+  { id: 'PROP0001', title: 'Ahdarathu', location: 'Mypadu Road', price: 450000, status: 'selling' },
+  { id: 'PROP0002', title: 'DGP Kalanamadapa', location: 'Nellore', price: 13500000, status: 'selling' }
+]
+
+export default function PropertyList() {
+  return (
+    <div className="mt-4 bg-white p-4 rounded shadow-sm">
+      <h2 className="text-lg font-semibold mb-3">Properties</h2>
+      <div className="space-y-3">
+        {sample.map((p) => (
+          <div key={p.id} className="flex items-center justify-between border rounded p-3">
+            <div>
+              <div className="font-medium">{p.title} <span className="text-xs text-gray-500">({p.id})</span></div>
+              <div className="text-sm text-gray-600">{p.location}</div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold">₹{p.price.toLocaleString()}</div>
+              <div className="text-sm text-gray-500">{p.status}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## src/components/ContactForm.tsx
+
+```tsx
+import React from 'react'
+
+export default function ContactForm(){
+  return (
+    <form className="bg-white p-4 rounded shadow-sm space-y-3">
+      <h3 className="font-semibold">Contact Form</h3>
+      <input className="w-full border rounded px-3 py-2" placeholder="Name" />
+      <input className="w-full border rounded px-3 py-2" placeholder="Phone / Email" />
+      <textarea className="w-full border rounded px-3 py-2" placeholder="Message" rows={3} />
+      <div className="flex justify-end">
+        <button className="px-4 py-2 rounded bg-blue-600 text-white">Send</button>
+      </div>
+    </form>
+  )
+}
+```
+
+---
+
+## src/components/ListingForm.tsx
+
+```tsx
+import React from 'react'
+
+export default function ListingForm(){
+  return (
+    <form className="bg-white p-4 rounded shadow-sm space-y-3">
+      <h3 className="font-semibold">Listing Form</h3>
+      <input className="w-full border rounded px-3 py-2" placeholder="Property Title" />
+      <input className="w-full border rounded px-3 py-2" placeholder="Location" />
+      <input className="w-full border rounded px-3 py-2" placeholder="Price" />
+      <div className="flex justify-end">
+        <button className="px-4 py-2 rounded bg-green-600 text-white">Create</button>
+      </div>
+    </form>
+  )
+}
+```
+
+---
+
+## src/App.tsx
+
+```tsx
+import React from 'react'
+import Header from './components/Header'
+import Sidebar from './components/Sidebar'
+import DashboardCards from './components/DashboardCards'
+import PropertyList from './components/PropertyList'
+import ContactForm from './components/ContactForm'
+import ListingForm from './components/ListingForm'
+
+export default function App(){
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <div className="flex flex-1">
+        <Sidebar />
+        <main className="flex-1 p-6">
+          <DashboardCards />
+          <PropertyList />
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <ContactForm />
+            <ListingForm />
+          </div>
+        </main>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## README.md
+
+```md
+# Sweet Surf — React + Vite + TypeScript
+
+This repo is a scaffold for a simple property management dashboard (Tailwind CSS) — suitable for pushing to GitHub and deploying to Vercel/Netlify.
+
+## Quick start
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run dev server:
+
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+## Deploy to Vercel
+
+1. Create a GitHub repo and push this project.
+2. Log into Vercel, import the GitHub repo.
+3. Use default build command `npm run build` and output directory `dist`.
+
+---
+
